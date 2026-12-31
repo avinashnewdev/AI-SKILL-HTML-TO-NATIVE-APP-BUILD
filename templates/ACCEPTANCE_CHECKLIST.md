@@ -2,6 +2,11 @@
 
 Mark each item PASS, FAIL, NOT RUN, or BLOCKED. Attach evidence such as test names, screenshot paths, logs, or CI links.
 
+## Platform selection gate
+- [ ] User explicitly selected one or more targets before target-repository work began.
+- [ ] Every selected platform has a separate implementation/build/test result.
+- [ ] DMG requests are treated as macOS app + disk-image packaging, not as a separate OS.
+
 ## Source protection
 - [ ] Original HTML/CSS/JavaScript/assets unchanged.
 - [ ] Native implementation isolated from original input.
@@ -39,6 +44,13 @@ Mark each item PASS, FAIL, NOT RUN, or BLOCKED. Attach evidence such as test nam
 - [ ] Security/dependency scan completed.
 - [ ] No known crash, data-loss, or blocking defect remains.
 - [ ] Device-only/manual checks explicitly listed.
+
+## Per-platform result
+- [ ] Windows: PASS / FAIL / NOT RUN / BLOCKED / NOT SELECTED
+- [ ] Android: PASS / FAIL / NOT RUN / BLOCKED / NOT SELECTED
+- [ ] iOS: PASS / FAIL / NOT RUN / BLOCKED / NOT SELECTED
+- [ ] macOS .app: PASS / FAIL / NOT RUN / BLOCKED / NOT SELECTED
+- [ ] macOS .dmg: PASS / FAIL / NOT RUN / BLOCKED / NOT SELECTED
 
 ## Final status — choose exactly one
 - [ ] COMPLETE — VERIFIED
