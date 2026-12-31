@@ -9,3 +9,7 @@ When this repository itself is opened as the task repository:
 - Do not invent a target app or start a native conversion without a target application repository URL.
 - Keep this skill's UI/source-preservation requirements intact.
 - For a target application repository, execute the full discovery → native implementation → gap repair → verification → packaging → completion report workflow.
+
+
+## Required v2.0.0 references
+Before implementation read docs/ENGINEERING_FOUNDATIONS.md, docs/PLATFORM_FRAMEWORK_DECISION.md, the selected docs/PLATFORM_*.md guide(s), docs/HTML_TO_NATIVE_MAPPING.md, docs/TROUBLESHOOTING_PLAYBOOK.md, docs/TESTING_RELEASE_SECURITY.md, docs/AGENT_EXECUTION_PROTOCOL.md and docs/RESEARCH_SOURCES.md. Use templates/REQUIREMENTS_TRACEABILITY_MATRIX.md, templates/FAILURE_TRIAGE_LOG.md and templates/PLATFORM_TEST_MATRIX.md. Diagnose first causal error; fix minimally; rerun regressions.

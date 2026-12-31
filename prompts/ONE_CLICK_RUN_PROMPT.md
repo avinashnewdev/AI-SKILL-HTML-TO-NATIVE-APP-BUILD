@@ -53,3 +53,7 @@ Produce platform-appropriate packages where possible:
 Create reports/FINAL_COMPLETION_REPORT.md. At the end, report each selected platform separately with exact implementation paths, build/test commands and results, package paths, branch/commit/PR links, UI evidence, and every remaining blocked or unverified item.
 
 Use COMPLETE only when all required checks actually pass for all selected targets. If device testing or a required tool is unavailable, state that clearly and use DEVICE VERIFICATION PENDING or PARTIALLY COMPLETE — BLOCKED as appropriate. Do not invent success or a completion percentage.
+
+
+## Required v2.0.0 research references
+Read docs/ENGINEERING_FOUNDATIONS.md, docs/PLATFORM_FRAMEWORK_DECISION.md, every selected docs/PLATFORM_*.md guide, docs/HTML_TO_NATIVE_MAPPING.md, docs/TROUBLESHOOTING_PLAYBOOK.md, docs/TESTING_RELEASE_SECURITY.md, docs/AGENT_EXECUTION_PROTOCOL.md and docs/RESEARCH_SOURCES.md. Use requirement traceability and failure triage templates. Re-check official SDK and store requirements. On any error, capture first causal log, classify, reproduce, make a minimal root-cause fix, rerun the failing test and regression suite.

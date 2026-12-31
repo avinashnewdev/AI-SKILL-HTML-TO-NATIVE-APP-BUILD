@@ -36,3 +36,17 @@ Repeat for every screen.
 - Network failures:
 - Accessibility / keyboard operation:
 - Other:
+
+
+## Platform/lifecycle edge cases
+- Android process death, activity recreation, permission revocation, scoped URI persistence:
+- Windows activation, UI-thread affinity, package identity, clean-machine runtime:
+- iOS scene/background transitions, task scheduling, privacy purpose strings:
+- macOS multiple windows, document/URL activation, sandboxed file access:
+
+## Reference capture settings
+- Logical viewport/window dimensions:
+- Device density/display scale:
+- OS/theme/font availability:
+- State/route/data fixture:
+- Animation capture frame rate and timing:

@@ -1,6 +1,6 @@
 ---
 name: html-to-native-app
-version: 1.1.0
+version: 2.0.0
 description: Convert a supplied HTML/CSS/JavaScript application into a genuine native Android or Windows application while preserving the original UI and behavior. Includes repository discovery, implementation, gap analysis, iterative repairs, verification, packaging, and an honest completion report.
 ---
 
@@ -259,3 +259,22 @@ Never report COMPLETE when a required build, test, UI comparison, or feature is 
 When the AI agent has repository access, write permission, shell/build tools, and required SDKs, the user should only need to provide the target repository URL and this skill. The agent then performs source discovery, specification, native implementation, gap repairs, verification, packaging, and reporting in one workflow.
 
 This skill cannot grant GitHub access, provide an unavailable SDK/compiler, supply proprietary signing keys, operate a physical device that is not connected, or create test evidence that was not collected. State any such limitation accurately.
+
+
+## Version 2.0.0 — mandatory engineering references
+
+Before implementation read all relevant guides below, including the platform-specific guide for every selected target. Use their checklists and error recovery instructions rather than guessing:
+
+- [ENGINEERING_FOUNDATIONS.md](docs/ENGINEERING_FOUNDATIONS.md)
+- [PLATFORM_FRAMEWORK_DECISION.md](docs/PLATFORM_FRAMEWORK_DECISION.md)
+- [PLATFORM_WINDOWS.md](docs/PLATFORM_WINDOWS.md)
+- [PLATFORM_ANDROID.md](docs/PLATFORM_ANDROID.md)
+- [PLATFORM_IOS.md](docs/PLATFORM_IOS.md)
+- [PLATFORM_MACOS.md](docs/PLATFORM_MACOS.md)
+- [HTML_TO_NATIVE_MAPPING.md](docs/HTML_TO_NATIVE_MAPPING.md)
+- [TROUBLESHOOTING_PLAYBOOK.md](docs/TROUBLESHOOTING_PLAYBOOK.md)
+- [TESTING_RELEASE_SECURITY.md](docs/TESTING_RELEASE_SECURITY.md)
+- [AGENT_EXECUTION_PROTOCOL.md](docs/AGENT_EXECUTION_PROTOCOL.md)
+- [RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md)
+
+Use templates for requirement traceability, failure triage, per-platform testing and final delivery. Research baseline: 31 December 2026. Re-check current official SDK compatibility, APIs, signing and store policies. A successful compile is not proof of completion.

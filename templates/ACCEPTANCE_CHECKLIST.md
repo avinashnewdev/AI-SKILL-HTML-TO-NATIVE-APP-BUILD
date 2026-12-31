@@ -57,3 +57,11 @@ Mark each item PASS, FAIL, NOT RUN, or BLOCKED. Attach evidence such as test nam
 - [ ] IMPLEMENTED — DEVICE VERIFICATION PENDING
 - [ ] PARTIALLY COMPLETE — BLOCKED
 - [ ] NOT STARTED — ACCESS BLOCKED
+
+
+## Platform-specific release checks
+- [ ] Android: Gradle/JDK/AGP compatibility, process recreation, SAF/MediaStore, WorkManager, APK/AAB signing and install/upgrade.
+- [ ] Windows: Windows SDK/VS workloads, framework-dependent/self-contained runtime, package identity, MSIX signature trust, clean VM install/update.
+- [ ] iOS: macOS/Xcode, simulator and physical-device checks, bundle ID, team/profile/capabilities, privacy manifest and archive validation.
+- [ ] macOS: app bundle/architectures, sandbox decision, nested code signature, Developer ID/Hardened Runtime, notarization and DMG mount/launch.
+- [ ] All failures entered in FAILURE_TRIAGE_LOG.md; original failure rerun passed after fix.

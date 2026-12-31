@@ -57,3 +57,15 @@
 - Offline/network requirements: infer and document
 - Media/hardware requirements: infer and document
 - Other constraints: [DETAILS OR NONE]
+
+
+## OS-specific environment
+- Windows SDK / Visual Studio / Windows runner / signing:
+- Android SDK / Gradle JDK / emulator or device / keystore:
+- iOS macOS / Xcode / simulator and physical device / team and provisioning:
+- macOS Xcode / App Sandbox / Developer ID / Hardened Runtime / notarization:
+- Required architecture(s) and minimum OS version per target:
+- User data migration and backup:
+- Background task/lifecycle requirements:
+- Accessibility/keyboard/screen-reader requirements:
+- Release channel and authorized signing owner:
