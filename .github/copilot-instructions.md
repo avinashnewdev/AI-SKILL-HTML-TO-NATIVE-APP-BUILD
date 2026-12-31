@@ -2,4 +2,6 @@
 
 For any HTML-to-native migration task using this repository, read SKILL.md and prompts/ONE_CLICK_RUN_PROMPT.md first. Follow the complete workflow and its non-negotiable rules.
 
-The original HTML/CSS/JavaScript and user assets are read-only source inputs. Preserve the exact UI and behavior in a genuine native Android or Windows implementation. Do not use WebView/WebView2/Electron as a shortcut. Do not claim completion without actual build, test, UI/behavior verification, and an honest report. Never expose secrets, force-push, or merge without explicit authorization.
+Before touching the target application repository, ask the user to select one or more targets: Windows (.exe/.msi/.msix), Android (.apk/.aab), iOS (.ipa/Xcode archive), or macOS (.app/.dmg). If the user already clearly chose, do not repeat the question. Wait for the answer before cloning, branching, editing, building, or converting the target app. A DMG means package a native macOS .app as a disk image; it is not a separate OS.
+
+The original HTML/CSS/JavaScript and user assets are read-only source inputs. Preserve the exact UI and behavior in genuine native implementations for every selected platform. Do not use WebView/WebView2/Electron as a shortcut. Verify each selected platform separately. Do not claim completion without actual build, test, UI/behavior verification, and an honest report. Never expose secrets, force-push, or merge without explicit authorization.
