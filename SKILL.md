@@ -263,7 +263,7 @@ When the AI agent has repository access, write permission, shell/build tools, an
 This skill cannot grant GitHub access, provide an unavailable SDK/compiler, supply proprietary signing keys, operate a physical device that is not connected, or create test evidence that was not collected. State any such limitation accurately.
 
 
-## Version 2.0.0 — mandatory engineering references
+## Version 2.1.0 — mandatory engineering and specialist references
 
 Before implementation read all relevant guides below, including the platform-specific guide for every selected target. Use their checklists and error recovery instructions rather than guessing:
 
@@ -278,7 +278,11 @@ Before implementation read all relevant guides below, including the platform-spe
 - [TESTING_RELEASE_SECURITY.md](docs/TESTING_RELEASE_SECURITY.md)
 - [AGENT_EXECUTION_PROTOCOL.md](docs/AGENT_EXECUTION_PROTOCOL.md)
 - [RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md)
+- [ANDROID_SPECIALIST_SKILLS.md](docs/ANDROID_SPECIALIST_SKILLS.md) — read when Android is selected; use upstream skills selectively.
+- [OFFICIAL_REFERENCE_REPOSITORIES.md](docs/OFFICIAL_REFERENCE_REPOSITORIES.md) — choose focused official samples without replacing the target project.
 
 Use templates for requirement traceability, failure triage, per-platform testing and final delivery. Research baseline: 31 December 2026. Re-check current official SDK compatibility, APIs, signing and store policies. A successful compile is not proof of completion.
 
 Reference selection: consult docs/OFFICIAL_REFERENCE_REPOSITORIES.md for suitable official Android, Windows and Apple examples. Treat samples as evidence and API references, not as replacements for the target project; verify current versions and licenses before adapting code.
+
+For Android device verification, use the optional Android CLI workflow in docs/PLATFORM_ANDROID.md when the official CLI is available. Inspect both the UI hierarchy and screenshots; visually review screenshots before marking parity passed. Do not install all upstream Android skills or add them to the target repository by default.
