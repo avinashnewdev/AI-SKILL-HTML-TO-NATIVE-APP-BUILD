@@ -8,7 +8,7 @@ description: Convert a supplied HTML/CSS/JavaScript application into a genuine n
 
 ## Mission
 
-Given a Git repository URL containing the user's HTML application, assets, behavior notes, screenshots, and animation references, convert it into the requested native Android or native Windows application. This is a faithful migration, not a redesign.
+Given a Git repository URL containing the user's HTML application, assets, behavior notes, screenshots, and animation references, convert it into one or more genuine native applications for the platform or platforms selected by the user: Windows, Android, iOS and/or macOS. This is a faithful migration, not a redesign.
 
 ## Non-negotiable rules
 
@@ -42,8 +42,10 @@ Discover the real structure; do not force the user to rename or move files. The 
           screenshots/
           notes/
       native/
-        android/
         windows/
+        android/
+        ios/
+        macos/
       docs/
         MIGRATION_PLAN.md
         UI_BEHAVIOR_MATRIX.md
@@ -162,7 +164,7 @@ Use supplied screenshots at matching dimensions. When screenshots, browser execu
 
 ### Phase 5 — Native implementation
 
-1. Create or update the native project under native/android or native/windows. Integrate into existing projects; do not overwrite them.
+1. Create or update a separate native project for each selected platform under native/windows, native/android, native/ios and/or native/macos. Integrate into existing projects; do not overwrite them.
 2. Recreate screen hierarchy and visual details: measurements, typography, colors, artwork, icons, component states, and scroll behavior.
 3. Implement every control as a working control. No dead or decorative-only buttons.
 4. Port animations with platform-native APIs and match reference triggers, sequence, timing, easing, and loop behavior.
