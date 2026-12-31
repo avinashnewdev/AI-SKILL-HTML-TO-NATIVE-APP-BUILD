@@ -53,28 +53,73 @@ Discover the real structure; do not force the user to rename or move files. The 
 
 HTML may be at the repository root or in another directory. Follow actual imports and asset references. Treat screenshots, animation examples, and written behavior notes as requirements.
 
+## Mandatory first interaction — platform selection gate
+
+**This gate must happen before work begins on the target application repository.**
+
+1. Read this skill and identify the target application repository URL already supplied by the user. Do not begin target-repository inspection, cloning, branching, editing, building, or conversion yet.
+2. Check the current request and conversation for a platform the user has already explicitly selected. Do not ask the user to repeat a clear selection already provided.
+3. If no platform has been explicitly selected, ask this single question and then STOP:
+
+   **"Aap HTML app ko kis platform ke liye Native App banana chahte hain? Ek ya ek se zyada select karein:
+   - Windows Desktop — .exe / .msi / .msix
+   - Android — .apk / .aab
+   - iOS (iPhone/iPad) — .ipa / Xcode archive
+   - macOS (Mac) — .app application; optional .dmg distribution package
+
+   Aap kaunsa platform chahte hain?"**
+
+4. Accept one platform or multiple platforms. Do not silently choose a platform on the user's behalf.
+5. Explain only when useful: DMG is a macOS disk-image distribution package, not a separate operating system. When the user asks for DMG, build a native macOS .app first and package it inside a .dmg when the available Mac tooling permits.
+6. Wait for the user's selection before starting work on the target application repository. Do not create branches, change files, run builds, or start migration while waiting.
+7. After the user selects, record the selection in docs/MIGRATION_PLAN.md and PROJECT_SPEC.md (if the latter is not user-authored/locked), then continue autonomously. Ask no further platform question unless the selection is contradictory or impossible.
+8. If the user has already clearly selected a platform in the current task or conversation, treat that as the answer and proceed without asking again.
+
+The skill repository itself may be read to load these instructions. The gate applies to the target application repository.
+
+## Target platforms and deliverables
+
+| User selection | Native application target | Typical output |
+|---|---|---|
+| Windows | Genuine Windows desktop app | .exe and/or .msi/.msix installer |
+| Android | Genuine Android app | .apk for direct install and/or .aab for Play distribution |
+| iOS | Genuine iPhone/iPad app | .ipa and/or Xcode archive |
+| macOS | Genuine Mac desktop app | .app bundle; optional .dmg disk image |
+
+- Treat each selected operating system as a separate native target. If multiple platforms are selected, create separate native projects/build targets and verify each independently.
+- Never treat a Windows build as proof of Android/iOS/macOS support, or vice versa.
+- A DMG request means macOS app development plus DMG packaging. Do not create a DMG containing a Windows or Android build.
+- iOS builds generally require Apple Xcode tooling on macOS; code signing, provisioning, simulator, and device installation may require user-owned Apple credentials/devices. Do not invent or request private credentials in chat. Report unavailable requirements as BLOCKED or PENDING.
+- macOS .app and .dmg packaging also require suitable macOS tooling. If the current runner is not macOS, use an authorized macOS CI runner when available; otherwise finish portable source work and report packaging/runtime verification as blocked.
+- Windows packaging must be tested on Windows or a suitable Windows CI runner. Android release builds must use the Android SDK/Gradle toolchain.
+- The deliverable format (installer, store package, or unsigned development build) must be recorded per platform. If the user does not specify a packaging subtype, choose a sensible development artifact and release artifact where the environment supports them; state any limitations.
+- If a selected platform cannot be built in the available environment, still complete feasible native source implementation and tests, but never claim that platform is fully verified.
+
 ## Target platform selection
 
-Resolve the target in this order:
+Use the selection captured by the first-interaction gate. Resolve implementation details in this order:
 
-1. Explicit project requirement in PROJECT_SPEC.md or another authoritative project document.
-2. The user's latest direct instruction.
-3. Existing native project directories and build files.
-4. Repository README, issues, metadata, and documented target.
-5. If only one target is supported by the repository context, use it and record why.
+1. The user's explicit platform selection in the current request/conversation.
+2. The user's answer to the platform-selection question.
+3. An explicit user-authored project specification already supplied for this task.
+4. Existing native project directories and build files, as constraints—not as permission to change the requested target.
 
-If Android and Windows are both requested and tools support both, keep separate native projects. Never silently produce a web app. If the target cannot be safely determined, complete repository analysis and document the exact blocker rather than guessing.
+For multiple selected platforms, handle every selected target. If the selected platform cannot be safely implemented with the available tools, complete safe work and report the precise blocker. Never silently substitute another OS or a web app.
 
 ## Native technology selection
 
 - Android: prefer the existing native stack. For a new app, use Kotlin and native Android UI (Compose or Views selected for fidelity and project constraints), Android lifecycle, media, storage, permissions, and accessibility APIs.
 - Windows: preserve an existing viable stack. Otherwise choose a real Windows-native framework such as WinUI 3/.NET, C++/Win32, Qt, or another suitable native framework.
+- iOS: prefer Swift with SwiftUI or UIKit, selected for fidelity and existing project constraints; use native iOS lifecycle, media, storage, permissions, and accessibility APIs.
+- macOS: prefer Swift with SwiftUI or AppKit, or preserve an existing suitable native Mac stack; use native macOS windowing, menus, file access, media, and accessibility APIs. Package a .app and optionally a .dmg when requested.
 - Do not replace a working native stack without a technical reason.
 - Do not ship an embedded browser that simply renders the original HTML.
 
 ## Required workflow
 
 ### Phase 1 — Repository access and safety
+
+**Precondition:** the platform-selection gate has been answered or the user already explicitly selected one or more targets. Do not start this phase while waiting for the platform answer.
 
 1. Clone/open the exact repository supplied by the user.
 2. Inspect its branch, working tree, commits, README, licenses, CI, build configuration, source folders, and existing native projects.
