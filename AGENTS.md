@@ -13,3 +13,5 @@ When this repository itself is opened as the task repository:
 
 ## Required v2.0.0 references
 Before implementation read docs/ENGINEERING_FOUNDATIONS.md, docs/PLATFORM_FRAMEWORK_DECISION.md, the selected docs/PLATFORM_*.md guide(s), docs/HTML_TO_NATIVE_MAPPING.md, docs/TROUBLESHOOTING_PLAYBOOK.md, docs/TESTING_RELEASE_SECURITY.md, docs/AGENT_EXECUTION_PROTOCOL.md and docs/RESEARCH_SOURCES.md. Use templates/REQUIREMENTS_TRACEABILITY_MATRIX.md, templates/FAILURE_TRIAGE_LOG.md and templates/PLATFORM_TEST_MATRIX.md. Diagnose first causal error; fix minimally; rerun regressions.
+
+When Android is selected, consult docs/ANDROID_SPECIALIST_SKILLS.md. Use upstream Google Android Skills selectively and read-only unless installation is explicitly safe; do not run add --all or modify the target repository just to install them. For platform API/architecture examples consult docs/OFFICIAL_REFERENCE_REPOSITORIES.md, and always verify versions, license and project fit.

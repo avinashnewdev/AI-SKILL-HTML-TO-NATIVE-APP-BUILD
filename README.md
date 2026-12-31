@@ -25,6 +25,8 @@ A research-backed engineering workflow for converting HTML/CSS/JavaScript applic
 - [Testing, security and release](docs/TESTING_RELEASE_SECURITY.md)
 - [Agent execution protocol](docs/AGENT_EXECUTION_PROTOCOL.md)
 - [Official research sources](docs/RESEARCH_SOURCES.md)
+- [Google Android specialist skills integration](docs/ANDROID_SPECIALIST_SKILLS.md)
+- [Official reference repositories (Android, Windows, Apple)](docs/OFFICIAL_REFERENCE_REPOSITORIES.md)
 
 ## Templates
 
@@ -63,3 +65,8 @@ After platform selection, a capable coding agent should carry out discovery, nat
 ## Maintenance
 
 Official APIs, SDKs, signing and store policies change. Re-check the primary sources in [RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md) before each migration. See [CHANGELOG.md](CHANGELOG.md).
+
+
+## Specialist skill and sample integrations
+
+For Android tasks, the agent can selectively use Google's official modular skills and Android CLI when available. The repository also indexes official architecture, UI, API and testing samples across Android, Windows and Apple. It does not copy whole sample applications or force their architecture onto an existing app.

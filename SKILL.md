@@ -1,6 +1,6 @@
 ---
 name: html-to-native-app
-version: 2.0.0
+version: 2.1.0
 description: Convert HTML/CSS/JavaScript applications into genuine native Windows, Android, iOS and macOS apps while preserving original UI and behavior, with platform guides, autonomous repair, verification, security and release workflows.
 ---
 
@@ -280,3 +280,5 @@ Before implementation read all relevant guides below, including the platform-spe
 - [RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md)
 
 Use templates for requirement traceability, failure triage, per-platform testing and final delivery. Research baseline: 31 December 2026. Re-check current official SDK compatibility, APIs, signing and store policies. A successful compile is not proof of completion.
+
+Reference selection: consult docs/OFFICIAL_REFERENCE_REPOSITORIES.md for suitable official Android, Windows and Apple examples. Treat samples as evidence and API references, not as replacements for the target project; verify current versions and licenses before adapting code.

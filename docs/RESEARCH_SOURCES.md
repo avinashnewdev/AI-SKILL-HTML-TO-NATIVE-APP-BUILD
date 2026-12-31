@@ -6,6 +6,9 @@ These links are the authority for changing platform APIs, SDK compatibility, per
 
 ## Android / Android Developers
 
+- [Android skills overview](https://developer.android.com/tools/agents/android-skills) — official modular agent skills and their use.
+- [Android CLI skills commands](https://developer.android.com/tools/agents/android-cli/commands/skills) — discover, install, scope and update official specialist skills.
+
 - [Guide to app architecture](https://developer.android.com/topic/architecture) — app components, process/lifecycle concerns and architectural layers.
 - [Recommendations for Android architecture](https://developer.android.com/topic/architecture/recommendations) — UI/data layers, repositories, coroutines and flows.
 - [Build adaptive apps with Jetpack Compose](https://developer.android.com/develop/ui/compose/build-adaptive-apps) — foldables, tablets, desktop windowing and adaptive layouts.
@@ -64,3 +67,17 @@ These links are the authority for changing platform APIs, SDK compatibility, per
 3. Community posts can help identify likely causes, but verify the fix against current official docs and project evidence.
 4. Record the exact page consulted and date in the target project's migration report when a policy or compatibility decision affects delivery.
 5. If an official API is deprecated, restricted or unavailable for the deployment target, choose a supported replacement and document the migration.
+
+
+## Official sample/reference repositories
+
+- [Android official samples and agent skills index](https://github.com/android/skills) — specialized workflows; see docs/ANDROID_SPECIALIST_SKILLS.md.
+- [Android Architecture Samples](https://github.com/android/architecture-samples) — architecture and testing reference.
+- [Now in Android](https://github.com/android/nowinandroid) — larger app architecture, modularization and screenshot tests.
+- [Jetpack Compose Samples](https://github.com/android/compose-samples) — UI, animation, adaptive and theme examples.
+- [Android Platform Samples](https://github.com/android/platform-samples) — isolated OS API examples; not production templates.
+- [Android Architecture Templates](https://github.com/android/architecture-templates) — greenfield starter templates.
+- [Android Testing Samples](https://github.com/android/testing-samples) — testing patterns; verify current tool compatibility.
+- [Microsoft WinUI Gallery](https://github.com/microsoft/WinUI-Gallery) — WinUI controls, adaptive layout and accessibility examples.
+- [Windows App SDK Samples](https://github.com/microsoft/WindowsAppSDK-Samples) — lifecycle, files, media, deployment and windowing examples.
+- [Apple Food Truck sample](https://github.com/apple/sample-food-truck) — SwiftUI multiplatform app pattern; its WWDC22 context requires current-doc verification.

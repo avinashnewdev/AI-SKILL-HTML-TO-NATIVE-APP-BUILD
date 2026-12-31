@@ -74,7 +74,29 @@ For reliable work that must survive app exit or device reboot, evaluate WorkMana
 - Do not infer a hardware decoder exists because an emulator plays the sample.
 - Check device API and feature availability at runtime; provide safe fallback paths and clear errors.
 
-## 7. Build, tests and packaging
+## 7. Android CLI and specialist skills (optional)
+
+When the Google Android CLI is installed, use it as an additional inspection and device-verification tool, not as a replacement for Gradle, Android Studio or ADB.
+
+Preflight:
+- Check the installed CLI/version and its help output before relying on a newer subcommand.
+- Use the CLI's skills listing/search to discover focused official Android skills.
+- Install only relevant specialists (for example testing setup, adaptive Compose, permissions security, ANR audit or R8 analysis) when the agent environment supports it.
+- Do not install every skill by default and do not add skill files to the target app repository unless that repository change is authorized.
+
+Useful documented device inspection capabilities:
+- Android UI hierarchy/layout inspection, including text, content descriptions, states, interactions and bounds.
+- Device screenshot capture and annotated screenshots.
+- UI interaction/journey evaluation and artifact inspection.
+- SDK/emulator/device management and official Android documentation lookup.
+
+For UI parity, combine hierarchy inspection with screenshot capture. Visually inspect every screenshot before deciding the UI matches; custom drawing, image-only labels or system UI can be absent from a hierarchy dump. Preserve reference HTML screenshots and place device captures under a separate evidence directory.
+
+If Android CLI is unavailable, use the Android SDK, Gradle Wrapper, ADB, emulator/device and Android Studio tools already present. Do not install or upgrade toolchains automatically when the change could destabilize a working project; inspect compatibility first.
+
+See [ANDROID_SPECIALIST_SKILLS.md](ANDROID_SPECIALIST_SKILLS.md) for specialist selection and installation rules.
+
+## 8. Build, tests and packaging
 
 Use the repository's Gradle Wrapper. Typical tasks, only when those tasks exist:
 - inspect: ./gradlew tasks
@@ -94,7 +116,7 @@ Packaging:
 - Check package ID, versionCode/versionName, minSdk, targetSdk, ABI, resource shrinking, ProGuard/R8 rules, native libraries, permissions and release build type.
 - Verify the actual artifact can be installed/upgraded on a clean compatible device.
 
-## 8. Common Android failure patterns
+## 9. Common Android failure patterns
 
 | Symptom | Likely cause | Diagnostic and safe correction |
 |---|---|---|
@@ -112,6 +134,6 @@ Packaging:
 | Release crashes but debug works | R8 shrink/obfuscation, resource shrinking, missing native library or release-only config | Reproduce release build, inspect mapping/logcat and add narrow keep rules backed by evidence. |
 | Media fails on certain devices | Unsupported codec/profile, missing permission, audio focus or hardware decoder path | Collect device/API/codec details; test fallback and real hardware; don't claim universal decode support. |
 
-## 9. Definition of Android completion
+## 10. Definition of Android completion
 
 A successful build is not a device acceptance test. Report separate results for unit tests, lint, instrumented/UI tests, install/upgrade, lifecycle recreation, permissions/storage, network, media/hardware, accessibility, release artifact and signing. If no physical device exists, mark hardware/device checks pending. Never say the Android app is complete when required API policy, signing or install checks are unverified.
