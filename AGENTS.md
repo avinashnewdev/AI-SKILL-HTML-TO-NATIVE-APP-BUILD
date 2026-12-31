@@ -2,6 +2,8 @@
 
 When this repository is supplied as a skill or workflow reference, read SKILL.md in full and follow it as the mandatory procedure.
 
+**First interaction requirement:** before doing any work in the target application repository, check whether the user has already selected a target platform. If not, ask which native target they want: Windows (.exe/.msi/.msix), Android (.apk/.aab), iOS (.ipa/Xcode archive), or macOS (.app/.dmg). Allow multiple selections and WAIT for the answer. Do not clone, branch, edit, build, or convert the target project before the selection. A DMG means a macOS app packaged as a disk image, not a separate OS.
+
 When this repository itself is opened as the task repository:
 - Treat it as the HTML-to-native migration skill package, not as the user's target application.
 - Do not invent a target app or start a native conversion without a target application repository URL.
