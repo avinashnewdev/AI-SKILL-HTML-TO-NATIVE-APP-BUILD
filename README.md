@@ -1,56 +1,65 @@
-# HTML-to-Native App Build Skill
+# HTML-to-Native App Engineering Skill
 
-This repository provides a reusable, agent-oriented workflow for converting a supplied HTML/CSS/JavaScript application into genuine native Windows, Android, iOS, and macOS apps while preserving its original UI and behavior.
+**Version 2.0.0 · Research baseline: 31 December 2026**
+
+A research-backed engineering workflow for converting HTML/CSS/JavaScript applications into genuine native Windows, Android, iOS and macOS applications while preserving the original UI and behavior.
 
 ## Start here
 
-1. Read the complete [SKILL.md](SKILL.md). It is the mandatory migration procedure and source-of-truth policy.
-2. Read [AGENTS.md](AGENTS.md) for the repository-wide coding-agent instructions.
-3. Give your coding agent this repository URL and the target application's Git repository URL.
-4. The agent first asks which platform(s) to build: Windows, Android, iOS, or macOS. It waits for your answer before changing the target repository.
-5. Run the [one-click migration prompt](prompts/ONE_CLICK_RUN_PROMPT.md); after you select the platform, the agent proceeds with migration.
-6. Copy [PROJECT_SPEC_TEMPLATE.md](templates/PROJECT_SPEC_TEMPLATE.md) to the target project as PROJECT_SPEC.md when project-specific choices need recording.
+1. Read [SKILL.md](SKILL.md) and [PLATFORM_SELECTION.md](PLATFORM_SELECTION.md).
+2. Give your coding agent this skill repository URL and the target application's Git repository URL.
+3. The agent asks which OS target(s) you want — Windows, Android, iOS or macOS — unless you have already selected. It waits before touching the target app repository.
+4. The agent reads the selected platform guides, discovers all screens/assets/behavior, creates a requirement matrix, implements native code, builds, tests, fixes errors and packages.
+5. Review the evidence-based [final completion report template](templates/FINAL_COMPLETION_REPORT.md).
 
-## What the agent must do
+## Research and engineering guides
 
-- Inspect the entire target repository and identify its HTML entry point, CSS, JavaScript, assets, behavior notes, screenshots, and animation references.
-- Preserve the original HTML/CSS/JavaScript and user assets as read-only inputs.
-- Recreate the same UI and behavior in genuine native code for every selected Windows, Android, iOS or macOS target. WebView/WebView2/Electron are not acceptable shortcuts.
-- Implement every screen and interactive control, then build, test, compare, identify gaps, fix, and repeat.
-- Keep a traceability matrix and produce an honest final completion report.
-- Never claim complete when required checks are failing, blocked, or unverified.
+- [Engineering foundations](docs/ENGINEERING_FOUNDATIONS.md)
+- [Native framework decision guide](docs/PLATFORM_FRAMEWORK_DECISION.md)
+- [Windows Native](docs/PLATFORM_WINDOWS.md)
+- [Android Native](docs/PLATFORM_ANDROID.md)
+- [iOS Native](docs/PLATFORM_IOS.md)
+- [macOS Native](docs/PLATFORM_MACOS.md)
+- [HTML/CSS/JavaScript to native mapping](docs/HTML_TO_NATIVE_MAPPING.md)
+- [Troubleshooting and automatic recovery](docs/TROUBLESHOOTING_PLAYBOOK.md)
+- [Testing, security and release](docs/TESTING_RELEASE_SECURITY.md)
+- [Agent execution protocol](docs/AGENT_EXECUTION_PROTOCOL.md)
+- [Official research sources](docs/RESEARCH_SOURCES.md)
 
-## Package layout
+## Templates
 
-- SKILL.md — full agent workflow and non-negotiable rules.
-- AGENTS.md — coding-agent entry point.
-- CLAUDE.md — Claude Code entry point.
-- .github/copilot-instructions.md — GitHub Copilot repository instructions.
-- prompts/ONE_CLICK_RUN_PROMPT.md — reusable one-shot task prompt.
-- templates/ — project specification, behavior, requirement matrix, failure triage, platform tests, acceptance and final report.
-- docs/ — engineering foundations, platform guides, HTML mapping, troubleshooting, testing/security and official research.
+- [Project specification](templates/PROJECT_SPEC_TEMPLATE.md)
+- [App behavior and animation notes](templates/APP_BEHAVIOR_TEMPLATE.md)
+- [Requirements traceability matrix](templates/REQUIREMENTS_TRACEABILITY_MATRIX.md)
+- [Platform test matrix](templates/PLATFORM_TEST_MATRIX.md)
+- [Failure triage log](templates/FAILURE_TRIAGE_LOG.md)
+- [Acceptance checklist](templates/ACCEPTANCE_CHECKLIST.md)
+- [Final completion report](templates/FINAL_COMPLETION_REPORT.md)
 
-## Platform/package note
+## Non-negotiable rules
 
-DMG is a macOS disk-image distribution package, not a separate OS. A DMG request means build a native macOS .app and, when Mac tooling is available, package it into a .dmg. iOS builds and macOS packaging/runtime checks may require a macOS/Xcode runner and Apple signing setup.
+- Original HTML/CSS/JavaScript, text, assets and visual references stay read-only.
+- Preserve the supplied UI and full behavior; no redesign without approval.
+- Build genuine native applications; no WebView/WebView2/Electron shortcut.
+- Each selected OS has separate native implementation and verification.
+- Diagnose errors from the first causal log, fix root causes and rerun regression tests.
+- Do not fake build, UI, device, signing, package or test evidence.
 
-## Important limitation
+## Platform outputs
 
-A skill is an instruction set, not a remote build service. Each AI agent still needs GitHub/repository permissions, file editing and shell access, the required SDK/build tools, and a suitable emulator or device for the relevant tests. Missing capabilities must be reported as blocked or pending, never simulated or marked passed.
+| Platform | Native implementation | Common output |
+|---|---|---|
+| Windows | WinUI 3 / WPF / Win32 / Qt or viable existing native stack | EXE / MSI / MSIX |
+| Android | Kotlin + Compose / Views or viable existing stack | APK / AAB |
+| iOS | SwiftUI / UIKit | Xcode Archive / IPA |
+| macOS | SwiftUI / AppKit | APP / optional DMG |
 
+DMG is a macOS disk-image distribution package, not an operating system. A genuine macOS .app must be built before packaging it into a DMG.
 
-## Deep engineering research (v2.0.0)
+## One-click meaning and limitations
 
-- [ENGINEERING_FOUNDATIONS.md](docs/ENGINEERING_FOUNDATIONS.md)
-- [PLATFORM_FRAMEWORK_DECISION.md](docs/PLATFORM_FRAMEWORK_DECISION.md)
-- [PLATFORM_WINDOWS.md](docs/PLATFORM_WINDOWS.md)
-- [PLATFORM_ANDROID.md](docs/PLATFORM_ANDROID.md)
-- [PLATFORM_IOS.md](docs/PLATFORM_IOS.md)
-- [PLATFORM_MACOS.md](docs/PLATFORM_MACOS.md)
-- [HTML_TO_NATIVE_MAPPING.md](docs/HTML_TO_NATIVE_MAPPING.md)
-- [TROUBLESHOOTING_PLAYBOOK.md](docs/TROUBLESHOOTING_PLAYBOOK.md)
-- [TESTING_RELEASE_SECURITY.md](docs/TESTING_RELEASE_SECURITY.md)
-- [AGENT_EXECUTION_PROTOCOL.md](docs/AGENT_EXECUTION_PROTOCOL.md)
-- [RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md)
+After platform selection, a capable coding agent should carry out discovery, native implementation, repair, verification, packaging and reporting without repeatedly asking the user to operate tools. It still needs repository permissions, shell/build access and the relevant OS toolchain. Native iOS/macOS builds require macOS/Xcode; Windows package/runtime verification requires Windows; physical-device and production-signing checks may require authorized devices/accounts. Missing capabilities must be marked BLOCKED/PENDING, never simulated.
 
-The agent must read the selected platform guide, diagnose errors from root-cause logs, make minimal fixes and rerun failing/regression tests. The official research source index is maintained in docs/RESEARCH_SOURCES.md; current policies must be rechecked before each migration.
+## Maintenance
+
+Official APIs, SDKs, signing and store policies change. Re-check the primary sources in [RESEARCH_SOURCES.md](docs/RESEARCH_SOURCES.md) before each migration. See [CHANGELOG.md](CHANGELOG.md).
