@@ -1,7 +1,7 @@
 ---
 name: html-to-native-app
 version: 2.0.0
-description: Convert a supplied HTML/CSS/JavaScript application into a genuine native Android or Windows application while preserving the original UI and behavior. Includes repository discovery, implementation, gap analysis, iterative repairs, verification, packaging, and an honest completion report.
+description: Convert HTML/CSS/JavaScript applications into genuine native Windows, Android, iOS and macOS apps while preserving original UI and behavior, with platform guides, autonomous repair, verification, security and release workflows.
 ---
 
 # HTML-to-Native App Migration Skill
