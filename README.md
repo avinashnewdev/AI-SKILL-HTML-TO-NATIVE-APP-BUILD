@@ -1,14 +1,15 @@
 # HTML-to-Native App Build Skill
 
-This repository provides a reusable, agent-oriented workflow for converting a supplied HTML/CSS/JavaScript application into a genuine native Android or Windows application while preserving its original UI and behavior.
+This repository provides a reusable, agent-oriented workflow for converting a supplied HTML/CSS/JavaScript application into genuine native Windows, Android, iOS, and macOS apps while preserving its original UI and behavior.
 
 ## Start here
 
 1. Read the complete [SKILL.md](SKILL.md). It is the mandatory migration procedure and source-of-truth policy.
 2. Read [AGENTS.md](AGENTS.md) for the repository-wide coding-agent instructions.
 3. Give your coding agent this repository URL and the target application's Git repository URL.
-4. Run the [one-click migration prompt](prompts/ONE_CLICK_RUN_PROMPT.md).
-5. Copy [PROJECT_SPEC_TEMPLATE.md](templates/PROJECT_SPEC_TEMPLATE.md) to the target project as PROJECT_SPEC.md when project-specific choices need recording.
+4. The agent first asks which platform(s) to build: Windows, Android, iOS, or macOS. It waits for your answer before changing the target repository.
+5. Run the [one-click migration prompt](prompts/ONE_CLICK_RUN_PROMPT.md); after you select the platform, the agent proceeds with migration.
+6. Copy [PROJECT_SPEC_TEMPLATE.md](templates/PROJECT_SPEC_TEMPLATE.md) to the target project as PROJECT_SPEC.md when project-specific choices need recording.
 
 ## What the agent must do
 
@@ -27,6 +28,10 @@ This repository provides a reusable, agent-oriented workflow for converting a su
 - .github/copilot-instructions.md — GitHub Copilot repository instructions.
 - prompts/ONE_CLICK_RUN_PROMPT.md — reusable one-shot task prompt.
 - templates/ — project specification, behavior notes, and acceptance checklist.
+
+## Platform/package note
+
+DMG is a macOS disk-image distribution package, not a separate OS. A DMG request means build a native macOS .app and, when Mac tooling is available, package it into a .dmg. iOS builds and macOS packaging/runtime checks may require a macOS/Xcode runner and Apple signing setup.
 
 ## Important limitation
 
